@@ -54,7 +54,10 @@ The formula is called `jankyborders`, the command it installs is `borders`. It i
 installed. The formula builds from source.
 
 Run it as a login service with `brew services start metal-snake/tap/jankyborders`, then pick a
-theme from `~/.config/borders/themes` with `borders --theme <name>` (see `man borders`).
+theme from a list with `borders theme` (see `man borders`). Your own themes live in
+`~/.config/borders/themes`; the built-in ones are selected as `builtin/<name>`, e.g.
+`borders theme builtin/hacker/gibson`. `brew upgrade` restarts the service, so a new version
+takes effect at once.
 
 JankyBorders is licensed under the
 [GPL 3.0](https://github.com/Metal-Snake/JankyBorders/blob/main/LICENSE).
