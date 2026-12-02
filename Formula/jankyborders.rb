@@ -2,8 +2,8 @@
 class Jankyborders < Formula
   desc "Window border system for macOS with themes and dark/light mode support"
   homepage "https://github.com/Metal-Snake/JankyBorders"
-  url "https://github.com/Metal-Snake/JankyBorders/archive/refs/tags/v2.1.0.tar.gz"
-  sha256 "727f5620af74471c28b475d1c9bcccf33b677d7c88fa2a9b27399223eae74085"
+  url "https://github.com/Metal-Snake/JankyBorders/archive/refs/tags/v2.2.0.tar.gz"
+  sha256 "1fe524ce04b1671af0c8f101b494b610531e7f5180efc8056ac18d928ef57009"
   license "GPL-3.0-only"
   head "https://github.com/Metal-Snake/JankyBorders.git", branch: "main"
 
@@ -32,6 +32,13 @@ class Jankyborders < Formula
     pkgshare.install "themes"
   end
 
+  # brew upgrade replaces the program but leaves a running service on the
+  # old one; restart it, if it is loaded, so fixes take effect at once.
+  def post_install
+    quiet_system "/bin/launchctl", "kickstart", "-k",
+                 "gui/#{Process.uid}/#{plist_name}"
+  end
+
   service do
     run opt_bin/"borders"
     environment_variables PATH: std_service_path_env, LANG: "en_US.UTF-8"
@@ -43,12 +50,12 @@ class Jankyborders < Formula
 
   def caveats
     <<~EOS
-      Themes live in ~/.config/borders/themes. Example themes are installed
-      to #{opt_pkgshare}/themes; copy them with
-        mkdir -p ~/.config/borders/themes
-        cp -R #{opt_pkgshare}/themes/* ~/.config/borders/themes/
-      and pick one from a list with
+      Pick a theme from a list with
         borders theme
+      Your own themes live in ~/.config/borders/themes; the built-in ones in
+      #{opt_pkgshare}/themes are selected as builtin/<name>, e.g.
+        borders theme builtin/hacker/gibson
+      Copy one into your folder to change it.
       An existing bordersrc is still read, but deprecated: move it into the
       themes folder. Old configuration scripts are converted, not run.
     EOS
