@@ -2,8 +2,8 @@
 class Jankyborders < Formula
   desc "Window border system for macOS with themes and dark/light mode support"
   homepage "https://github.com/Metal-Snake/JankyBorders"
-  url "https://github.com/Metal-Snake/JankyBorders/archive/refs/tags/v2.0.0.tar.gz"
-  sha256 "7ff9918f20214222f5b5eb3837ea8e7d09a1e4faa7caf88465cb059c649e9611"
+  url "https://github.com/Metal-Snake/JankyBorders/archive/refs/tags/v2.1.0.tar.gz"
+  sha256 "727f5620af74471c28b475d1c9bcccf33b677d7c88fa2a9b27399223eae74085"
   license "GPL-3.0-only"
   head "https://github.com/Metal-Snake/JankyBorders.git", branch: "main"
 
@@ -29,6 +29,7 @@ class Jankyborders < Formula
     system "codesign", "--force", "-s", "-", "bin/borders"
     bin.install "bin/borders"
     man1.install "docs/borders.1"
+    pkgshare.install "themes"
   end
 
   service do
@@ -42,8 +43,12 @@ class Jankyborders < Formula
 
   def caveats
     <<~EOS
-      Themes live in ~/.config/borders/themes; select one with
-        borders --theme <name>
+      Themes live in ~/.config/borders/themes. Example themes are installed
+      to #{opt_pkgshare}/themes; copy them with
+        mkdir -p ~/.config/borders/themes
+        cp -R #{opt_pkgshare}/themes/* ~/.config/borders/themes/
+      and pick one from a list with
+        borders theme
       An existing bordersrc is still read, but deprecated: move it into the
       themes folder. Old configuration scripts are converted, not run.
     EOS
