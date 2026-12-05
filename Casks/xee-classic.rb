@@ -1,6 +1,6 @@
 cask "xee-classic" do
-  version "0.3.0"
-  sha256 "dfcb9ff2492ed1335ddc86393efe95e8277c1cfcd179a3945c6c5975bcfb20df"
+  version "0.3.1"
+  sha256 "1c95abd8a5854bc210b2319ed39f70805b4122834c49978a901cc31ea36c742a"
 
   url "https://github.com/Metal-Snake/xee-classic/releases/download/v#{version}/Xee-Classic-#{version}.zip"
   name "Xee Classic"
