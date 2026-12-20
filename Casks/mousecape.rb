@@ -1,6 +1,6 @@
 cask "mousecape" do
-  version "3.8.0"
-  sha256 "5344ab7d29b359dbcabfc06b05e2e904a61c8e54fab6264c592c8ee2e08d2d52"
+  version "3.9.0"
+  sha256 "0ee23d7771b7d0be04a02a7318fc05b1f8158f13f6b93fa7d3e4c7e30e4850c4"
 
   url "https://github.com/Metal-Snake/Mousecape/releases/download/v#{version}/Mousecape-#{version}.zip"
   name "Mousecape"
